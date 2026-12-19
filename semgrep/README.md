@@ -11,9 +11,15 @@ yarn semgrep        # human-readable report
 yarn semgrep:ci     # nonzero exit on findings + SARIF (semgrep.sarif)
 ```
 
-Both wrap `docker run … semgrep/semgrep:1.172.0 …` — nothing to install locally.
-Output is written as your own UID (`-u`), so no root-owned files. `--network none`
-is what makes "vendored" mean something: the container cannot reach the registry
+Both go through `scripts/semgrep-docker.sh`, which runs `docker run … semgrep/semgrep:1.190.0@sha256:…` —
+nothing to install locally.
+The wrapper is the one place the image is pinned (tag and digest) and the one place that picks the
+container user (`-u`): your own UID:GID on a rootful Docker daemon, so no root-owned files, and `0:0` on a
+ROOTLESS daemon such as the org runner `pcgio-org-ci`, where the host user is already root inside the container
+and any other uid cannot write `semgrep.sarif` to the bind mount. `SEMGREP_DOCKER_USER=<uid:gid>` overrides
+the detection.
+
+`--network none` is what makes "vendored" mean something: the container cannot reach the registry
 even if a config line asks it to.
 
 ## Layout
@@ -44,7 +50,7 @@ directory (custom + vendored) in one shot.
 
 - Vendored from `https://semgrep.dev/c/p/<pack>` on **2026-08-01**, the same
   snapshot the eleven backend repos carry.
-- Semgrep engine pinned to **`semgrep/semgrep:1.172.0`**.
+- Semgrep engine pinned to **`semgrep/semgrep:1.190.0`**, by digest, in `scripts/semgrep-docker.sh`.
 - The committed YAML is a frozen snapshot — the registry can change server-side,
   so scans use these files, not the live registry. To update deliberately:
   `./vendor/refresh.sh`, then review `git diff` and commit.
