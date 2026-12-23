@@ -39,7 +39,7 @@ reports/
 # TLS certs for the https dev server. Never committed — the key is a private key.
 certs/
 
-# Qodana — scan results (SARIF + report), written by .githooks/pre-commit and pre-push.
+# Qodana — scan results (SARIF + report), written by ./qodana.sh.
 # They pass --results-dir .qodana/results so the SARIF is readable from the repo root
 # after a failed gate, rather than under ~/.cache/JetBrains/Qodana/<project-hash>/.
 .qodana/
