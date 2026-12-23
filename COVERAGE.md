@@ -16,7 +16,7 @@ scan that re-checks it and much else:
 | Every gated source file is in that report | `yarn test:cov` | `scripts/coverage-audit.mjs`, `coverage-exempt.txt` (exact paths, no globs) |
 | Mutation score | `yarn test:mutation` | `stryker.config.mjs` (`thresholds.break: 100`) |
 | Inspections, SAST, license audit, coverage | `./qodana.sh` | `qodana.yaml` (`failureConditions`) |
-| Dependency advisories, HIGH and CRITICAL | trivy, in `.githooks/pre-push` | pinned `aquasec/trivy:0.70.0`, no config file |
+| Dependency advisories, HIGH and CRITICAL | trivy, in `.github/workflows/gates.yml` | pinned `aquasec/trivy:0.70.0`, no config file |
 
 ⚠️ **A percentage is only as good as its denominator, and `scripts/coverage-audit.mjs` is what
 checks the denominator.** `yarn test:cov` runs it straight after vitest: it takes every
@@ -29,12 +29,10 @@ exempt the next file dropped beside the named one, in silence, with the run stil
 the failure the gate exists to catch. **Never widen a `coverage.exclude` entry to make a red run
 green:** give the file a test, or name it with the reason it can never have one.
 
-All three run in `.githooks/pre-push`, after `yarn semgrep:ci`, trivy, the OpenSSF Scorecard floor
-(`.scorecard-floor`, ADR-054) and then `yarn lint:check` and `tsc --noEmit`; coverage and Qodana run again in `.githooks/pre-commit`. Semgrep — SAST, rules vendored
-under `semgrep/`, pinned image, `--network none` — is push-only like mutation: both need Docker, and push
-is the layer that sees the merge commit. Bypass for a Docker outage, never for a finding:
-`SKIP_SEMGREP=1 git push`. The reasons both hooks scan, why `SKIP_TESTS=1` is passed, and why a
-backend service's `QODANA_TOKEN` is not interchangeable with this repo's are identical to
+`yarn test:cov` and `yarn test:mutation` run in CI (`.github/workflows/gates.yml`), after `yarn semgrep:ci`,
+trivy, `yarn lint:check` and `yarn typecheck`; Qodana runs there on a `v*` tag. The hooks run only the type check
+and the staged-file lint. The Qodana reasoning, and why a backend service's `QODANA_TOKEN` is not interchangeable
+with this repo's, are identical to
 [`../marketplace-shopowner/COVERAGE.md`](https://github.com/Axiumine/marketplace-shopowner/blob/main/COVERAGE.md) — read that file for the long form; nothing here diverges from it.
 
 ## What is excluded, and why each exclusion is not a hole
