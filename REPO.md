@@ -5,13 +5,13 @@ history. `CLAUDE.md` keeps the identity, the routing table and the hard rules; r
 detail behind any of them. See also [`README.md`](./README.md) for the app's strategy, every rejected
 alternative and chunk numbers — that material is not duplicated here.
 
-## Mutation gate: why it's hook-only, and how to reproduce a survivor
+## Mutation gate: why it's CI-only, and how to reproduce a survivor
 
-`yarn test:mutation` is **hook-only**. It runs when the `pre-push` hook calls it and at no other time —
+`yarn test:mutation` is **CI-only**. `.github/workflows/gates.yml` runs it and no git hook does —
 not to check a change, not before a commit, not on one file, not to confirm a survivor is fixed. Do not
 invoke `stryker` directly either.
 
-This does not weaken anything: the threshold stays 100, `pre-push` still blocks, and no survivor is ever
+This does not weaken anything: the threshold stays 100, the CI `gates` check still blocks, and no survivor is ever
 answered by lowering a number. What changes is **who starts the run**. A full pass costs tens of minutes
 and holds the whole machine at 28 workers while it lasts, so an on-demand run is time taken from the
 person waiting for the work.
@@ -20,7 +20,7 @@ A hand-started run is usually **wrong** as well as slow: `npx stryker run` skips
 script exports (`TZ=UTC`), so the suite fails in Stryker's dry run on a timezone-dependent assertion and
 the whole run aborts before a single mutant is tested.
 
-A survivor is answered by writing the test it names and letting the next push run the gate. If a mutant
+A survivor is answered by writing the test it names and letting the next CI run prove it. If a mutant
 has to be reproduced first, apply it by hand in the source and run `yarn test` — that is seconds, it
 names the tests that should have failed, and it costs nobody the machine.
 
@@ -182,7 +182,7 @@ yarn dev            # vite on http://127.0.0.1:3045, GraphQL paths proxied to 40
 yarn codegen        # regenerate src/gql/ from schema/*.graphql — one project per access level
 yarn build          # codegen && tsc --noEmit && vite build
 yarn start          # node serve.mjs — SSR only, needs PORT set, no default
-yarn lint           # eslint --fix + prettier --write   (lint:check for CI and the hooks)
+yarn lint           # eslint --fix + prettier --write   (lint:check for CI)
 yarn test  test:cov  test:mutation   # gated at 100 / 100
 ```
 
