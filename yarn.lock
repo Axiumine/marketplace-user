@@ -1651,9 +1651,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hookform/resolvers@npm:^7.0.3":
-  version: 7.0.9
-  resolution: "@hookform/resolvers@npm:7.0.9"
+"@hookform/resolvers@npm:^7.0.24":
+  version: 7.0.24
+  resolution: "@hookform/resolvers@npm:7.0.24"
   dependencies:
     "@standard-schema/utils": "npm:^0.3.0"
   peerDependencies:
@@ -1728,7 +1728,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/d6ed1b2432259fd35436cd3d5d9f92be4c628e23c347319ed11762ed1b2940133bbefc9f0fa028f6956c2fc0d9d1b7efe7b75c1e8a6099ac8ae0c49226bb0e8e
+  checksum: 10c0/ad19fb982b8a2e2835d171feb58826c1bc78079ed3c0a8ada0b0a7b1bf20f7f92670b489671dcb358b484c2520d13b34e6687fffebb224d0e0228df1191ce635
   languageName: node
   linkType: hard
 
@@ -5807,7 +5807,7 @@ __metadata:
     "@eslint/js": "npm:^10.0.1"
     "@graphql-codegen/cli": "npm:^8.0.0"
     "@graphql-codegen/client-preset": "npm:^7.0.1"
-    "@hookform/resolvers": "npm:^7.0.3"
+    "@hookform/resolvers": "npm:^7.0.24"
     "@sentry/react": "npm:^11.11.0"
     "@stryker-mutator/core": "npm:^10.2.0"
     "@stryker-mutator/vitest-runner": "npm:^10.2.0"
