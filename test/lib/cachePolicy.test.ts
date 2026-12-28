@@ -79,6 +79,26 @@ describe('cacheControlFor on a signed-in visitor', () => {
     expect(cacheControlFor(get('/', cookie), html())).toBe(ANONYMOUS_CACHE)
   })
 
+  /*
+   * ⚠️ The prefixed name is the same session. With `REFRESH_COOKIE_HOST_PREFIX=true` it is the only cookie a
+   * signed-in visitor carries, and `migrate` sends it beside the plain one.
+   */
+  it.each(['__Host-refresh_token=abc', 'theme=dark; __Host-refresh_token=abc', 'refresh_token=abc; __Host-refresh_token=abc'])(
+    'stores nothing for the prefixed session cookie: %s',
+    (cookie) => {
+      expect(cacheControlFor(get('/', cookie), html())).toBe(PRIVATE_CACHE)
+    }
+  )
+
+  it.each([
+    'x__Host-refresh_token=abc',
+    'not__Host-refresh_token=abc',
+    '__Host-refresh_tokens=abc',
+    'analytics=__Host-refresh_token=abc'
+  ])('is not fooled by the look-alike %s', (cookie) => {
+    expect(cacheControlFor(get('/', cookie), html())).toBe(ANONYMOUS_CACHE)
+  })
+
   it('treats a request with no cookie header at all as anonymous', () => {
     expect(cacheControlFor(get('/'), html())).toBe(ANONYMOUS_CACHE)
   })

@@ -11,8 +11,13 @@
 /**
  * The refresh-token cookie, set by `setLoginCookies` in `@axiumine/koa-utils`. It is httpOnly and signed,
  * so this process cannot read its value and does not want to — only whether it is present.
+ *
+ * ⚠️ **Two names, not one.** Under koa-utils' `REFRESH_COOKIE_HOST_PREFIX` the same cookie is called
+ * `__Host-refresh_token`: `migrate` sets both names, `true` only the prefixed one. A list that knew
+ * `refresh_token` alone would read every signed-in visitor as anonymous the day `true` is switched on, and
+ * hand them a cacheable page. `marketplace-nginx/conf.d/30-cache.conf` keeps the same two names.
  */
-const SESSION_COOKIE = 'refresh_token'
+const SESSION_COOKIES = ['refresh_token', '__Host-refresh_token']
 
 /**
  * 60 seconds fresh, 10 minutes servable while a new copy is fetched.
@@ -66,7 +71,7 @@ const hasSessionCookie = (request: Request): boolean => {
   // Matched on the cookie *name* at a boundary, not with `includes`. A bare substring test would also
   // match a cookie called `not_refresh_token`, and — more to the point — any cookie whose *value*
   // happened to contain the string.
-  return header.split(';').some((cookie) => cookie.trimStart().startsWith(`${SESSION_COOKIE}=`))
+  return header.split(';').some((cookie) => SESSION_COOKIES.some((name) => cookie.trimStart().startsWith(`${name}=`)))
 }
 
 /**
