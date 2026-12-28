@@ -15,7 +15,7 @@ scan that re-checks it and much else:
 | Coverage — statements, branches, functions, lines | `yarn test:cov` | `vitest.config.ts`, `qodana.yaml` |
 | Every gated source file is in that report | `yarn test:cov` | `scripts/coverage-audit.mjs`, `coverage-exempt.txt` (exact paths, no globs) |
 | Mutation score | `yarn test:mutation` | `stryker.config.mjs` (`thresholds.break: 100`) |
-| Inspections, SAST, license audit, coverage | `./qodana.sh` | `qodana.yaml` (`failureConditions`) |
+| Inspections, SAST, license audit, coverage | the CI `qodana` job | `qodana.yaml` (`failureConditions`) |
 | Dependency advisories, HIGH and CRITICAL | trivy, in `.github/workflows/gates.yml` | pinned `aquasec/trivy:0.70.0`, no config file |
 
 ⚠️ **A percentage is only as good as its denominator, and `scripts/coverage-audit.mjs` is what

@@ -80,11 +80,3 @@ VITE_NOMINATIM_URL=/nominatim
 # The real DSN is a secret: it lives in .env only.
 VITE_SENTRY_DSN=
 VITE_SENTRY_ENVIRONMENT=development
-
-# ── Qodana Ultimate Plus ──────────────────────────────────────────────────────
-# Project token from https://qodana.cloud (project settings → token).
-# Required by the local pre-merge gate to run the paid `jetbrains/qodana-js:2026.2`
-# linter and to enable coverage / license-audit / taint inspections.
-# Per repository: create a `marketplace-user` project of its own. Reusing another repo's token files
-# this repo's reports under that project and corrupts its baseline.
-QODANA_TOKEN=
